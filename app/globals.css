@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts mapping to Next.js loaded variables */
+  --font-serif: var(--font-plus-jakarta-sans), sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans), sans-serif;
+
+  /* Custom palette */
+  --color-primary-bg: #FFFFFF;
+  --color-primary-text: #000000;
+  --color-secondary-text: #6B6B6B;
+  --color-border-gray: #E5E5E5;
+  --color-hover-gray: #F5F5F5;
+
+  /* Custom animations helper */
+  --animate-zoom-hover: scale-105 transition-transform duration-500;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scroll Snap Slider Helper */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Custom visual styles */
+.text-stroke-custom {
+  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.1);
+}
+
+
