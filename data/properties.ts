@@ -1,200 +1,168 @@
 import { Property } from '@/types';
+import rawPropertyImages from './propertyImages.json';
+
+const propertyImages = rawPropertyImages as Record<string, string[]>;
+
+const getImages = (id: string, fallbackCover: string) => {
+  const images = propertyImages[id] || [];
+  const coverImage = images.length > 0 ? images[0] : fallbackCover;
+  return {
+    coverImage,
+    galleryImages: images.length > 0 ? images : [fallbackCover]
+  };
+};
 
 export const properties: Property[] = [
   {
-    id: 'prop-1',
-    title: 'San Juan Vista Estate',
-    slug: 'villa-esmeralda-oasis',
-    description: 'Located on the exclusive cliffside of San Juan del Sur, this estate is a masterpiece of contemporary tropical design. This property blends clean minimalist lines with local materials like teak wood and volcanic stone. Enjoy uninterrupted Pacific Ocean views and a heated infinity pool that merges seamlessly with the horizon.',
-    price: 4850000,
-    city: 'San Juan del Sur',
-    country: 'Nicaragua',
-    bedrooms: 5,
-    bathrooms: 6,
-    area: 620,
-    type: 'Villa',
-    status: 'Sale',
-    garage: true,
-    yearBuilt: 2023,
-    coverImage: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80',
-    galleryImages: [
-      'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80', // Premium tropical villa exterior
-      'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80', // Heated infinity pool overlooking ocean
-      'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80', // Clean teak and stone kitchen
-      'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80'  // Premium master bathroom with standing tub
-    ],
-    featured: true,
-    amenities: ['Infinity Pool', 'Private Cinema', 'Smart Home Automation', 'Wine Cellar', '24/7 Security', 'Ocean Views', 'Private Gym']
-  },
-  {
-    id: 'prop-2',
-    title: 'Managua Heights Duplex',
-    slug: 'aurelia-penthouse-duplex',
-    description: 'Situated in the heart of the exclusive Santo Domingo district in Managua, Aurelia redefines luxury urban living. This duplex penthouse features 6-meter double-height ceilings, floor-to-ceiling windows, and a 150-square-meter private terrace overlooking the city skyline. The interiors are custom-furnished with premium contemporary designer pieces.',
-    price: 2950000,
+    id: 'prop-acropolis',
+    title: 'Casa en Acrópolis',
+    slug: 'casa-en-acropolis-managua',
+    description: 'Ubicada en una de las zonas residenciales más exclusivas y seguras de Managua. Esta residencia moderna destaca por sus espacios luminosos, terraza techada y acabados de primera calidad, ideal para la vida familiar en un entorno tranquilo.',
+    price: 200000,
     city: 'Managua',
     country: 'Nicaragua',
     bedrooms: 3,
-    bathrooms: 4,
-    area: 340,
-    type: 'Apartment',
-    status: 'Sale',
-    garage: true,
-    yearBuilt: 2022,
-    coverImage: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80',
-    galleryImages: [
-      'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80', // Double-height living area
-      'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=80', // High-end contemporary kitchen
-      'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1200&q=80', // Modern bathroom with walk-in shower
-      'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=80'  // Luxury master bedroom
-    ],
-    featured: true,
-    amenities: ['Private Jacuzzi', 'Panoramic Terrace', '24/7 Concierge', 'Robotized Garage', 'Underfloor Heating', 'Fireplace']
-  },
-  {
-    id: 'prop-3',
-    title: 'Colonial Plaza Mansion',
-    slug: 'minimalist-stone-house',
-    description: 'Embedded directly into the colonial beauty of Granada near the Plaza de la Independencia, this property is an architectural feat. Its design in raw concrete and colonial clay roof tiles minimizes the boundary between the historic interior courtyard and modern luxury spaces.',
-    price: 3600000,
-    city: 'Granada',
-    country: 'Nicaragua',
-    bedrooms: 4,
-    bathrooms: 4,
-    area: 480,
+    bathrooms: 2.5,
+    area: 241, // 241.81 m²
     type: 'House',
     status: 'Sale',
     garage: true,
-    yearBuilt: 2024,
-    coverImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-    galleryImages: [
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80', // Raw concrete design facade
-      'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=1200&q=80', // Granada style interior pool courtyard
-      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80', // Concrete texture empty kitchen
-      'https://images.unsplash.com/photo-1604014237800-1c9102c219da?auto=format&fit=crop&w=1200&q=80'  // Concrete minimalist bathroom
-    ],
+    yearBuilt: 2022,
+    ...getImages('prop-acropolis', '/hero-house.png'),
     featured: true,
-    amenities: ['Glass Elevator', 'Exposed Concrete', 'Cantilevered Pool', 'Solar Panels', 'Air Filtration System', 'Historic Courtyard']
+    amenities: ['Terraza techada', 'Parqueo para 2 vehículos', 'Piscina comunal', 'Casa club', 'Seguridad 24/7']
   },
   {
-    id: 'prop-4',
-    title: 'Lumina Corporate Center',
-    slug: 'lumina-corporate-building',
-    description: 'Excellent investment opportunity in commercial real estate in León. This boutique office building stands out for its high-tech bioclimatic glass facade and flexible, open-plan workspaces. It features solar power backup and a shared rooftop terrace for private corporate events.',
-    price: 8900000,
-    city: 'León',
+    id: 'prop-praderas',
+    title: 'Plaza Las Praderas',
+    slug: 'plaza-las-praderas',
+    description: 'Módulos comerciales en zona premium con alta exposición y tráfico vehicular. Una inversión altamente rentable con contratos de arrendamiento activos y gran plusvalía. Espacios flexibles desde 64.09 m² hasta 170.60 m².',
+    price: 2200, // $2,200 por m²
+    city: 'Managua',
     country: 'Nicaragua',
     bedrooms: 0,
-    bathrooms: 12,
-    area: 1850,
+    bathrooms: 2,
+    area: 64, // desde 64.09 m²
     type: 'Commercial',
     status: 'Sale',
     garage: true,
     yearBuilt: 2021,
-    coverImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
-    galleryImages: [
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80', // Bioclimatic glass facade building
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80', // Open-plan work desk area (no people)
-      'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80'  // Premium office meeting room
-    ],
-    featured: false,
-    amenities: ['LEED Gold Certification', 'Bioclimatic Facade', '24/7 Security', 'Subterranean Parking', 'Rooftop Event Space', 'Dedicated Fiber Optic']
-  },
-  {
-    id: 'prop-5',
-    title: 'Eco-Sustainable Tola Land',
-    slug: 'eco-sustainable-valldemossa-land',
-    description: 'Stunning plot of development land of 25,000 square meters in the picturesque coast of Tola, near world-class surf breaks. Includes approved project and building permit for a luxury eco-efficient villa of up to 500m² with its own water well and unobstructed ocean views.',
-    price: 1200000,
-    city: 'Tola',
-    country: 'Nicaragua',
-    bedrooms: 0,
-    bathrooms: 0,
-    area: 25000,
-    type: 'Land',
-    status: 'Sale',
-    garage: false,
-    yearBuilt: 2025,
-    coverImage: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
-    galleryImages: [
-      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80', // Tola coastal development fields
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80', // Unobstructed ocean coastline
-      'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80'  // Tola green hillsides
-    ],
-    featured: false,
-    amenities: ['Active Building Permit', 'Natural Water Well', 'Ocean Views', 'Surfing Access', 'Absolute Privacy']
-  },
-  {
-    id: 'prop-6',
-    title: 'Playa Gigante Luxury Apartment',
-    slug: 'frontline-marina-luxury-apartment',
-    description: 'Exclusive seasonal rental apartment in the prestigious Playa Gigante bay of Tola. It features a 40m² furnished terrace with front views of the Pacific Ocean and the local marina. Modern decoration with local hardwood finishes and light stone.',
-    price: 8500,
-    city: 'Tola',
-    country: 'Nicaragua',
-    bedrooms: 2,
-    bathrooms: 2,
-    area: 120,
-    type: 'Rental',
-    status: 'Rent',
-    garage: true,
-    yearBuilt: 2020,
-    coverImage: 'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&q=80',
-    galleryImages: [
-      'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&q=80', // Terrace balcony overlooking pool & sea
-      'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80', // Contemporary hardwood living spaces
-      'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80'  // Clean marble-stone bathroom
-    ],
+    ...getImages('prop-praderas', 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80'),
     featured: true,
-    amenities: ['Ocean Views', 'Direct Beach Access', 'Communal Pool', 'Private Garage', 'Optional Services']
+    amenities: ['Excelente exposición comercial', 'Zona premium', 'Alto tráfico', 'Contratos activos', 'Inversión rentable']
   },
   {
-    id: 'prop-7',
-    title: 'Pacific Crest Residence',
-    slug: 'bellver-contemporary-residence',
-    description: 'Spectacular family villa with a cutting-edge geometric design in San Juan del Sur. Equipped with the latest home automation technology and sustainable solar installations. Features a glazed central courtyard that bathes all rooms in natural light.',
-    price: 3800000,
-    city: 'San Juan del Sur',
+    id: 'prop-masachapa',
+    title: 'Casa en Masachapa',
+    slug: 'casa-en-masachapa',
+    description: 'Impresionante mansión frente al mar en Masachapa. Con diseño tropical de lujo, amplias áreas sociales y dos espectaculares piscinas privadas, esta propiedad es ideal tanto para un retiro exclusivo como para alquiler vacacional de alto nivel.',
+    price: 730000,
+    city: 'Masachapa',
     country: 'Nicaragua',
-    bedrooms: 6,
-    bathrooms: 7,
-    area: 550,
+    bedrooms: 7,
+    bathrooms: 9,
+    area: 450,
     type: 'Villa',
     status: 'Sale',
     garage: true,
-    yearBuilt: 2023,
-    coverImage: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80',
-    galleryImages: [
-      'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80', // Geometric exterior facade with pool
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80', // Interior adjacent to glazed central courtyard
-      'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=1200&q=80', // Clean master bathroom
-      'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1200&q=80'  // Empty personal home gym
-    ],
-    featured: false,
-    amenities: ['Solar Power', 'Glass Courtyard', 'Heated Outdoor Pool', 'Dry Sauna', 'Private Gym', 'Ocean Breeze Layout']
+    yearBuilt: 2020,
+    ...getImages('prop-masachapa', 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80'),
+    featured: true,
+    amenities: ['Frente al mar', 'Diseño tropical', '2 piscinas', 'Amplias áreas sociales', 'Ideal para alquiler vacacional']
   },
   {
-    id: 'prop-8',
-    title: 'Colonial Courtyard Penthouse',
-    slug: 'designer-penthouse-in-chamberi',
-    description: 'Penthouse fully renovated by a prestigious architecture studio in Granada. Original 19th-century colonial plasterwork has been preserved, blending it with an extreme minimalist design. Offered fully furnished and equipped with high-end appliances.',
-    price: 4500,
-    city: 'Granada',
+    id: 'prop-san-juan',
+    title: 'Casa Reparto San Juan',
+    slug: 'casa-reparto-san-juan',
+    description: 'Excelente propiedad multiusos en una de las zonas comerciales y residenciales más dinámicas de Managua. Cuenta con amplios ambientes internos y estacionamiento para 3 vehículos, perfecta para oficinas corporativas o vivienda familiar.',
+    price: 225000,
+    city: 'Managua',
     country: 'Nicaragua',
-    bedrooms: 2,
-    bathrooms: 2,
-    area: 110,
-    type: 'Rental',
-    status: 'Rent',
-    garage: false,
-    yearBuilt: 1895,
-    coverImage: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80',
-    galleryImages: [
-      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80', // Preserved plaster ceiling detailing
-      'https://images.unsplash.com/photo-1556912173-3bb406ef7e77?auto=format&fit=crop&w=1200&q=80', // Minimalist empty kitchen design
-      'https://images.unsplash.com/photo-1600121848594-d8644e57abad?auto=format&fit=crop&w=1200&q=80'  // Preserved colonial brickwork loft room
-    ],
+    bedrooms: 4,
+    bathrooms: 3,
+    area: 295,
+    type: 'House',
+    status: 'Sale',
+    garage: true,
+    yearBuilt: 2018,
+    ...getImages('prop-san-juan', 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80'),
     featured: false,
-    amenities: ['Historic Building', 'Original Details', 'High-end Kitchen', 'Central Air Conditioning', 'Fully Furnished Premium']
+    amenities: ['Parqueo para 3 vehículos', 'Ideal para vivienda u oficina', 'Ubicación céntrica', 'Seguridad']
+  },
+  {
+    id: 'prop-carretera-sur',
+    title: 'Casa Carretera Sur',
+    slug: 'casa-carretera-sur',
+    description: 'Propiedad de concepto abierto rodeada de naturaleza y clima fresco en Carretera Sur. Con un amplio terreno de 1,098 varas y un apartamento independiente completo, es el hogar perfecto para quienes buscan privacidad y confort.',
+    price: 175000,
+    city: 'Managua',
+    country: 'Nicaragua',
+    bedrooms: 3,
+    bathrooms: 2,
+    area: 202, // 202.38 m²
+    type: 'House',
+    status: 'Sale',
+    garage: true,
+    yearBuilt: 2019,
+    ...getImages('prop-carretera-sur', 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80'),
+    featured: false,
+    amenities: ['Apartamento independiente', 'Concepto abierto', 'Jardín amplio', 'Clima fresco']
+  },
+  {
+    id: 'prop-colegio-americano',
+    title: 'Casa Colegio Americano',
+    slug: 'casa-colegio-americano',
+    description: 'Residencia familiar de primer nivel ubicada estratégicamente cerca del Colegio Americano en Managua. Cuenta con amplios dormitorios, terrazas agradables, garaje techado y hermosas jardineras. Disponible tanto para venta como para alquiler.',
+    price: 230000,
+    city: 'Managua',
+    country: 'Nicaragua',
+    bedrooms: 4,
+    bathrooms: 3,
+    area: 260,
+    type: 'House',
+    status: 'Sale',
+    garage: true,
+    yearBuilt: 2021,
+    ...getImages('prop-colegio-americano', 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80'),
+    featured: false,
+    amenities: ['Garaje para 2 vehículos', '2 terrazas', 'Jardineras', 'Áreas verdes', 'Seguridad']
+  },
+  {
+    id: 'prop-familiar',
+    title: 'Casa Arquitectónica Familiar',
+    slug: 'casa-arquitectonica-familiar',
+    description: 'Espectacular obra de diseño arquitectónico pensada para la comodidad de la familia moderna. Con family room, estudio de trabajo, techos altos, amplias terrazas y un gran jardín privado ideal para actividades al aire libre.',
+    price: 295000,
+    city: 'Managua',
+    country: 'Nicaragua',
+    bedrooms: 4,
+    bathrooms: 3.5,
+    area: 300,
+    type: 'House',
+    status: 'Sale',
+    garage: true,
+    yearBuilt: 2023,
+    ...getImages('prop-familiar', 'https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=1200&q=80'),
+    featured: false,
+    amenities: ['Family room', 'Estudio', 'Terraza', 'Patio amplio', 'Estacionamiento 4 vehículos']
+  },
+  {
+    id: 'prop-santo-domingo',
+    title: 'Casa en Santo Domingo',
+    slug: 'casa-en-santo-domingo',
+    description: 'Residencia de altísimo nivel ubicada en el corazón de Santo Domingo. Ofrece un estilo de vida de lujo con piscina privada, walk-in closets en todas las habitaciones, espectaculares jardines y los más avanzados sistemas de seguridad.',
+    price: 580000,
+    city: 'Managua',
+    country: 'Nicaragua',
+    bedrooms: 3,
+    bathrooms: 3.5,
+    area: 380,
+    type: 'Villa',
+    status: 'Sale',
+    garage: true,
+    yearBuilt: 2022,
+    ...getImages('prop-santo-domingo', 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80'),
+    featured: true,
+    amenities: ['Walk-in closet', 'Piscina privada', 'Terraza techada', 'Jardines', 'Seguridad 24/7']
   }
 ];

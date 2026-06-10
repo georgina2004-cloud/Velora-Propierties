@@ -30,13 +30,15 @@ export const Navbar: React.FC = () => {
     setDropdownOpen(false);
   };
 
-  const propertyTypes = [
-    { name: 'Houses', href: '/properties?type=House' },
-    { name: 'Apartments', href: '/properties?type=Apartment' },
-    { name: 'Villas', href: '/properties?type=Villa' },
-    { name: 'Lands', href: '/properties?type=Land' },
-    { name: 'Commercial', href: '/properties?type=Commercial' },
-    { name: 'Rentals', href: '/properties?status=Rent' },
+  const realProperties = [
+    { name: 'Casa en Acrópolis', href: '/properties/casa-en-acropolis-managua' },
+    { name: 'Plaza Las Praderas', href: '/properties/plaza-las-praderas' },
+    { name: 'Casa en Masachapa', href: '/properties/casa-en-masachapa' },
+    { name: 'Casa Reparto San Juan', href: '/properties/casa-reparto-san-juan' },
+    { name: 'Casa Carretera Sur', href: '/properties/casa-carretera-sur' },
+    { name: 'Casa Colegio Americano', href: '/properties/casa-colegio-americano' },
+    { name: 'Casa Arquitectónica Familiar', href: '/properties/casa-arquitectonica-familiar' },
+    { name: 'Casa en Santo Domingo', href: '/properties/casa-en-santo-domingo' },
   ];
 
   return (
@@ -49,12 +51,17 @@ export const Navbar: React.FC = () => {
       >
         {/* Left: Logo */}
         <Link href="/" className="flex items-center gap-3 group focus:outline-none" onClick={closeMenu}>
-          <div className="w-8 h-8 rounded-full bg-black flex items-center justify-center text-white font-serif text-sm font-semibold group-hover:scale-95 transition-transform duration-300">
-            V
+          <div className="w-8 h-8 rounded-full bg-black flex items-center justify-center text-white font-sans text-xs font-black group-hover:scale-95 transition-transform duration-300 tracking-tighter shrink-0">
+            RG
           </div>
-          <span className="font-serif text-lg md:text-xl font-bold tracking-wider text-black">
-            Velora Properties
-          </span>
+          <div className="flex flex-col items-start leading-[1.1]">
+            <span className="font-sans text-sm md:text-base font-extrabold tracking-tight text-black">
+              Rommel Gutiérrez
+            </span>
+            <span className="text-[8px] uppercase tracking-[0.2em] text-secondary-text font-bold">
+              Asesor Inmobiliario
+            </span>
+          </div>
         </Link>
 
         {/* Center: Menu Items (Desktop) */}
@@ -63,7 +70,7 @@ export const Navbar: React.FC = () => {
             href="/"
             className={`hover:opacity-70 transition-opacity ${pathname === '/' ? 'underline underline-offset-4 decoration-1' : ''}`}
           >
-            Home
+            Inicio
           </Link>
 
           {/* Properties Dropdown */}
@@ -77,24 +84,24 @@ export const Navbar: React.FC = () => {
                 pathname.startsWith('/properties') ? 'underline underline-offset-4 decoration-1' : ''
               }`}
             >
-              <span>Properties</span>
+              <span>Propiedades</span>
               <ChevronDown size={14} className={`transform transition-transform duration-300 ${dropdownOpen ? 'rotate-180' : ''}`} />
             </button>
 
             {/* Dropdown Menu */}
             <div
-              className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-52 bg-white border border-border-gray shadow-lg p-2 rounded-xl transition-all duration-300 flex flex-col gap-1 ${
+              className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-64 bg-white/95 backdrop-blur-md border border-border-gray shadow-xl p-2 rounded-2xl transition-all duration-300 flex flex-col gap-0.5 ${
                 dropdownOpen ? 'opacity-100 pointer-events-auto translate-y-0' : 'opacity-0 pointer-events-none -translate-y-2'
               }`}
             >
-              {propertyTypes.map((type) => (
+              {realProperties.map((prop) => (
                 <Link
-                  key={type.name}
-                  href={type.href}
-                  className="px-4 py-2 hover:bg-hover-gray rounded-lg transition-colors text-xs tracking-wider uppercase"
+                  key={prop.name}
+                  href={prop.href}
+                  className="px-4 py-2.5 hover:bg-hover-gray rounded-xl transition-all text-[11px] tracking-wider uppercase font-semibold text-black hover:pl-5 duration-200"
                   onClick={closeMenu}
                 >
-                  {type.name}
+                  {prop.name}
                 </Link>
               ))}
               <div className="border-t border-border-gray/50 my-1" />
@@ -103,7 +110,7 @@ export const Navbar: React.FC = () => {
                 className="px-4 py-2 text-center text-xs tracking-wider uppercase font-semibold text-black hover:bg-hover-gray rounded-lg transition-colors"
                 onClick={closeMenu}
               >
-                View All
+                Ver todas
               </Link>
             </div>
           </div>
@@ -112,7 +119,7 @@ export const Navbar: React.FC = () => {
         {/* Right: Contact Button (Desktop) */}
         <div className="hidden md:block">
           <Button variant="primary" href="#contacto" className="text-xs uppercase tracking-widest px-6 py-2.5">
-            Contact Us
+            Contacto
           </Button>
         </div>
 
@@ -128,7 +135,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer Menu */}
       <div
-        className={`fixed inset-x-4 top-24 bg-white border border-border-gray shadow-2xl rounded-2xl p-6 transition-all duration-300 md:hidden flex flex-col gap-6 z-40 ${
+        className={`fixed inset-x-4 top-24 bg-white/95 backdrop-blur-md border border-border-gray shadow-2xl rounded-2xl p-6 transition-all duration-300 md:hidden flex flex-col gap-6 z-40 max-h-[75vh] overflow-y-auto ${
           isOpen ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 -translate-y-4 scale-95 pointer-events-none'
         }`}
       >
@@ -138,36 +145,36 @@ export const Navbar: React.FC = () => {
             className={`py-2 border-b border-border-gray/50 ${pathname === '/' ? 'text-black pl-2 border-l-2 border-l-black' : ''}`}
             onClick={closeMenu}
           >
-            Home
+            Inicio
           </Link>
           <div className="flex flex-col gap-2">
             <span className="text-xs uppercase tracking-widest text-secondary-text font-bold">
-              Properties
+              Propiedades
             </span>
-            <div className="grid grid-cols-2 gap-2 mt-1">
-              {propertyTypes.map((type) => (
+            <div className="flex flex-col gap-1.5 mt-1">
+              {realProperties.map((prop) => (
                 <Link
-                  key={type.name}
-                  href={type.href}
-                  className="py-1.5 px-3 bg-hover-gray text-xs tracking-wider uppercase rounded-md text-black hover:bg-black/5"
+                  key={prop.name}
+                  href={prop.href}
+                  className="py-2.5 px-4 bg-hover-gray text-[11px] tracking-wider uppercase rounded-xl text-black hover:bg-black/5"
                   onClick={closeMenu}
                 >
-                  {type.name}
+                  {prop.name}
                 </Link>
               ))}
             </div>
             <Link
               href="/properties"
-              className="py-2 mt-2 text-center text-xs tracking-widest uppercase bg-black text-white rounded-lg hover:bg-black/80"
+              className="py-2.5 mt-2 text-center text-xs tracking-widest uppercase bg-black text-white rounded-xl hover:bg-black/80"
               onClick={closeMenu}
             >
-              View All Properties
+              Ver todas las propiedades
             </Link>
           </div>
         </div>
 
         <Button variant="outline" href="#contacto" className="w-full text-xs uppercase tracking-widest py-3 mt-2" onClick={closeMenu}>
-          Contact Us
+          Contacto
         </Button>
       </div>
     </header>

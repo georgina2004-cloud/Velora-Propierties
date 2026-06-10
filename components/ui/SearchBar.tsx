@@ -62,17 +62,17 @@ export const SearchBar: React.FC<SearchBarProps> = ({ onSearch, className = '' }
         >
           <MapPin size={16} className="text-secondary-text shrink-0 stroke-[1.5]" />
           <div className="flex flex-col flex-1 text-left min-w-0">
-            <span className="text-[9px] uppercase tracking-widest text-secondary-text font-bold">Location</span>
+            <span className="text-[9px] uppercase tracking-widest text-secondary-text font-bold">Ubicación</span>
             <span className="text-xs font-semibold text-black truncate">
-              {location ? `${location}, Nicaragua` : 'All Locations'}
+              {location ? `${location}, Nicaragua` : 'Todas las ubicaciones'}
             </span>
           </div>
         </div>
 
         {activeDropdown === 'location' && (
-          <div className="absolute top-[110%] left-0 bg-white border border-border-gray/80 shadow-2xl rounded-2xl p-4 flex flex-row flex-wrap gap-2 min-w-[280px] sm:min-w-[360px] md:min-w-[450px]">
+          <div className="absolute top-[110%] left-0 right-0 md:right-auto bg-white border border-border-gray/80 shadow-2xl rounded-2xl p-4 flex flex-row flex-wrap gap-2 w-full md:w-auto md:min-w-[450px]">
             {['', 'San Juan del Sur', 'Managua', 'Granada', 'León', 'Tola'].map((loc) => {
-              const label = loc ? `${loc}, Nicaragua` : 'All Locations';
+              const label = loc ? `${loc}, Nicaragua` : 'Todas las ubicaciones';
               const isSelected = location === loc;
               return (
                 <button
@@ -104,17 +104,26 @@ export const SearchBar: React.FC<SearchBarProps> = ({ onSearch, className = '' }
         >
           <Home size={16} className="text-secondary-text shrink-0 stroke-[1.5]" />
           <div className="flex flex-col flex-1 text-left min-w-0">
-            <span className="text-[9px] uppercase tracking-widest text-secondary-text font-bold">Property Type</span>
+            <span className="text-[9px] uppercase tracking-widest text-secondary-text font-bold">Tipo de propiedad</span>
             <span className="text-xs font-semibold text-black truncate">
-              {type || 'All Types'}
+              {type ? (type === 'Apartment' ? 'Departamento' : type === 'House' ? 'Casa' : type === 'Land' ? 'Terreno' : type === 'Commercial' ? 'Comercial' : type === 'Rental' ? 'Alquiler' : type) : 'Todos los tipos'}
             </span>
           </div>
         </div>
 
         {activeDropdown === 'type' && (
-          <div className="absolute top-[110%] left-0 bg-white border border-border-gray/80 shadow-2xl rounded-2xl p-4 flex flex-row flex-wrap gap-2 min-w-[280px] sm:min-w-[360px] md:min-w-[450px]">
+          <div className="absolute top-[110%] left-0 right-0 md:right-auto bg-white border border-border-gray/80 shadow-2xl rounded-2xl p-4 flex flex-row flex-wrap gap-2 w-full md:w-auto md:min-w-[450px]">
             {['', 'Villa', 'Apartment', 'House', 'Land', 'Commercial', 'Rental'].map((t) => {
-              const label = t || 'All Types';
+              const typeLabels: Record<string, string> = {
+                '': 'Todos los tipos',
+                'Villa': 'Villa',
+                'Apartment': 'Departamento',
+                'House': 'Casa',
+                'Land': 'Terreno',
+                'Commercial': 'Comercial',
+                'Rental': 'Alquiler'
+              };
+              const label = typeLabels[t] || t;
               const isSelected = type === t;
               return (
                 <button
@@ -146,21 +155,21 @@ export const SearchBar: React.FC<SearchBarProps> = ({ onSearch, className = '' }
         >
           <DollarSign size={16} className="text-secondary-text shrink-0 stroke-[1.5]" />
           <div className="flex flex-col flex-1 text-left min-w-0">
-            <span className="text-[9px] uppercase tracking-widest text-secondary-text font-bold">Max Budget</span>
+            <span className="text-[9px] uppercase tracking-widest text-secondary-text font-bold">Presupuesto máx.</span>
             <span className="text-xs font-semibold text-black truncate">
-              {budget ? `$${(parseInt(budget) / 1000000).toFixed(1)}M` : 'Any Price'}
+              {budget ? (parseInt(budget) >= 1000000 ? `$${(parseInt(budget) / 1000000).toFixed(1)}M` : `$${(parseInt(budget) / 1000).toFixed(0)}K`) : 'Cualquier precio'}
             </span>
           </div>
         </div>
 
         {activeDropdown === 'budget' && (
-          <div className="absolute top-[110%] left-0 bg-white border border-border-gray/80 shadow-2xl rounded-2xl p-4 flex flex-row flex-wrap gap-2 min-w-[280px] sm:min-w-[320px]">
+          <div className="absolute top-[110%] left-0 right-0 md:right-auto bg-white border border-border-gray/80 shadow-2xl rounded-2xl p-4 flex flex-row flex-wrap gap-2 w-full md:w-auto md:min-w-[320px]">
             {[
-              { value: '', label: 'Any Price' },
-              { value: '500000', label: '$500K' },
-              { value: '1000000', label: '$1.0M' },
-              { value: '2000000', label: '$2.0M' },
-              { value: '5000000', label: '$5.0M' }
+              { value: '', label: 'Cualquier precio' },
+              { value: '200000', label: '$200K' },
+              { value: '300000', label: '$300K' },
+              { value: '600000', label: '$600K' },
+              { value: '1000000', label: '$1.0M' }
             ].map((item) => {
               const isSelected = budget === item.value;
               return (
@@ -191,7 +200,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({ onSearch, className = '' }
         className="w-full lg:w-auto bg-black text-white py-4 px-8 rounded-full hover:bg-black/85 transition-colors flex items-center justify-center gap-2 font-sans text-xs font-semibold uppercase tracking-widest cursor-pointer focus:outline-none shrink-0"
       >
         <Search size={14} />
-        <span>Search</span>
+        <span>Buscar</span>
       </button>
     </form>
   );

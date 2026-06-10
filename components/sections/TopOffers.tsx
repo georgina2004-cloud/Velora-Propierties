@@ -37,10 +37,10 @@ export const TopOffers: React.FC = () => {
         <div className="flex justify-between items-end mb-12">
           <div>
             <span className="text-[10px] uppercase tracking-widest text-secondary-text font-sans block mb-2 font-bold">
-              Curated Opportunities
+              Oportunidades Seleccionadas
             </span>
             <h2 className="font-serif text-4xl md:text-5xl font-bold text-black tracking-wide leading-none">
-              Top Offers
+              Ofertas Destacadas
             </h2>
           </div>
           <div className="flex gap-4 items-center self-end">
@@ -61,7 +61,7 @@ export const TopOffers: React.FC = () => {
               </button>
             </div>
             <Button variant="outline" href="/properties" className="text-xs uppercase tracking-widest">
-              View All Properties
+              Ver todas las propiedades
             </Button>
           </div>
         </div>
@@ -91,7 +91,19 @@ export const TopOffers: React.FC = () => {
               {/* Offer Details */}
               <div className="p-4 flex-grow flex flex-col">
                 <div className="flex justify-between items-center text-[10px] uppercase tracking-widest text-secondary-text mb-2 font-sans font-semibold">
-                  <span>{offer.type}</span>
+                  <span>
+                    {offer.type === 'Villa' 
+                      ? 'Villa' 
+                      : offer.type === 'Apartment' 
+                        ? 'Departamento' 
+                        : offer.type === 'House' 
+                          ? 'Casa' 
+                          : offer.type === 'Land' 
+                            ? 'Terreno' 
+                            : offer.type === 'Commercial' 
+                              ? 'Comercial' 
+                              : offer.type}
+                  </span>
                   <span className="flex items-center gap-1">
                     <MapPin size={10} />
                     {offer.location.split(',')[0]}
@@ -108,7 +120,7 @@ export const TopOffers: React.FC = () => {
                 <div className="mt-auto pt-4 border-t border-border-gray/30 flex items-center justify-between font-sans">
                   <span className="flex items-center gap-1.5 text-xs text-secondary-text">
                     <Bed size={13} className="stroke-[1.5]" />
-                    {offer.bedrooms} {offer.bedrooms === 1 ? 'bed' : 'beds'}
+                    {offer.bedrooms} {offer.bedrooms === 1 ? 'habitación' : 'habitaciones'}
                   </span>
                   
                   <span className="font-serif text-lg font-bold text-black leading-none">

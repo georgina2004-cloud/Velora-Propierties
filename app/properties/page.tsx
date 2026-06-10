@@ -59,13 +59,13 @@ const PropertiesCatalog: React.FC = () => {
       {/* Editorial Header */}
       <div className="mb-12 text-center md:text-left">
         <span className="text-[10px] uppercase tracking-[0.3em] text-secondary-text block mb-2 font-bold">
-          Explore Catalog
+          Explorar Catálogo
         </span>
         <h1 className="font-serif text-5xl md:text-6xl font-bold tracking-tight text-black mb-4">
-          Available Properties
+          Propiedades Disponibles
         </h1>
         <p className="text-secondary-text text-sm max-w-xl leading-relaxed">
-          Browse through our curated selection of premier residences. Use the advanced filters to find your ideal space.
+          Explora nuestra selección curada de residencias de primer nivel. Utiliza los filtros avanzados para encontrar tu espacio ideal.
         </p>
       </div>
 
@@ -82,9 +82,9 @@ const PropertiesCatalog: React.FC = () => {
         {/* Status Pill Toggle (Sale / Rent) */}
         <div className="flex gap-3 justify-center mt-6">
           {[
-            { id: '', label: 'Show All' },
-            { id: 'Sale', label: 'For Sale' },
-            { id: 'Rent', label: 'For Rent' }
+            { id: '', label: 'Mostrar todo' },
+            { id: 'Sale', label: 'En venta' },
+            { id: 'Rent', label: 'En renta' }
           ].map((item) => (
             <button
               key={item.id}
@@ -127,13 +127,13 @@ const PropertiesCatalog: React.FC = () => {
         ) : (
           <div className="py-24 text-center border border-dashed border-border-gray rounded-[32px]">
             <p className="text-secondary-text text-sm mb-4">
-              No properties match the current search filters.
+              No se encontraron propiedades que coincidan con los filtros de búsqueda actuales.
             </p>
             <button
               onClick={handleResetFilters}
               className="text-black font-semibold text-xs tracking-widest uppercase underline focus:outline-none cursor-pointer hover:opacity-75"
             >
-              View All Properties
+              Ver Todas las Propiedades
             </button>
           </div>
         )}
@@ -151,7 +151,7 @@ export default function PropertiesPage() {
         <Suspense
           fallback={
             <div className="pt-32 pb-24 px-6 text-center text-sm text-secondary-text font-sans h-screen flex items-center justify-center">
-              Loading catalog...
+              Cargando catálogo...
             </div>
           }
         >

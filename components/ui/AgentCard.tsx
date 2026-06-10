@@ -28,7 +28,7 @@ export const AgentCard: React.FC<AgentCardProps> = ({ agent }) => {
         {/* Header */}
         <div className="text-center md:text-left mb-4">
           <span className="text-[10px] uppercase tracking-widest text-secondary-text block mb-1 font-semibold">
-            Featured Advisor
+            Asesor Destacado
           </span>
           <h3 className="font-serif text-3xl font-bold text-black tracking-wide">
             {agent.name}
@@ -77,13 +77,13 @@ export const AgentCard: React.FC<AgentCardProps> = ({ agent }) => {
               <Calendar size={12} className="stroke-[1.5]" /> Exp.
             </span>
             <span className="font-serif text-xl font-bold text-black">
-              {agent.yearsExperience} Years
+              {agent.yearsExperience} Años
             </span>
           </div>
 
           <div className="text-center md:text-left">
             <span className="flex items-center justify-center md:justify-start gap-1.5 text-[10px] uppercase tracking-wider text-secondary-text mb-1">
-              <BarChart size={12} className="stroke-[1.5]" /> Sales
+              <BarChart size={12} className="stroke-[1.5]" /> Ventas
             </span>
             <span className="font-serif text-xl font-bold text-black">
               {agent.propertiesSold} +

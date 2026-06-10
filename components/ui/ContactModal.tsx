@@ -28,9 +28,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({
   useEffect(() => {
     if (isOpen) {
       if (propertyName) {
-        setMessage(`Hi Valerie, I am interested in learning more about "${propertyName}". Please let me know when you're available for a consultation.`);
+        setMessage(`Hola Rommel, estoy interesado en obtener más información sobre "${propertyName}". Por favor, hazme saber cuándo estás disponible para una consulta.`);
       } else {
-        setMessage("Hi Valerie, I would like to schedule a real estate advisory consultation. Please contact me with more information.");
+        setMessage("Hola Rommel, me gustaría programar una consulta de asesoría inmobiliaria. Por favor, contáctame con más información.");
       }
       setIsSuccess(false);
       setValidationError('');
@@ -42,15 +42,15 @@ export const ContactModal: React.FC<ContactModalProps> = ({
     setValidationError('');
 
     if (!name.trim()) {
-      setValidationError('Please enter your full name.');
+      setValidationError('Por favor, ingresa tu nombre completo.');
       return;
     }
     if (!email.trim() || !/\S+@\S+\.\S+/.test(email)) {
-      setValidationError('Please enter a valid email address.');
+      setValidationError('Por favor, ingresa un correo electrónico válido.');
       return;
     }
     if (!message.trim()) {
-      setValidationError('Please enter your message.');
+      setValidationError('Por favor, escribe tu mensaje.');
       return;
     }
 
@@ -117,17 +117,17 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     <CheckCircle2 size={32} />
                   </motion.div>
                   <h3 className="font-serif text-2xl font-bold text-black mb-3">
-                    Message Sent
+                    Mensaje Enviado
                   </h3>
                   <p className="text-secondary-text text-xs leading-relaxed max-w-sm mb-8 font-medium">
-                    Thank you! Your inquiry has been transmitted successfully. <strong>{featuredAgent.name}</strong> will contact you shortly to follow up on your request.
+                    ¡Gracias! Tu consulta ha sido enviada con éxito. <strong>{featuredAgent.name}</strong> se pondrá en contacto contigo a la brevedad para dar seguimiento a tu solicitud.
                   </p>
                   <button
                     onClick={onClose}
                     type="button"
                     className="bg-black text-white hover:bg-black/90 py-3 px-8 rounded-xl text-xs font-semibold uppercase tracking-widest transition-colors cursor-pointer focus:outline-none"
                   >
-                    Done
+                    Listo
                   </button>
                 </motion.div>
               ) : (
@@ -141,10 +141,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   {/* Title Header */}
                   <div className="mb-6">
                     <span className="text-[9px] uppercase tracking-[0.25em] text-secondary-text font-bold block mb-1">
-                      Direct Enquiry
+                      Consulta Directa
                     </span>
                     <h3 className="font-serif text-2xl font-bold text-black leading-tight">
-                      Contact Valerie Sterling
+                      Contactar a Rommel Gutiérrez
                     </h3>
                   </div>
 
@@ -160,7 +160,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     </div>
                     <div className="text-left font-sans">
                       <span className="text-xs font-bold text-black block mb-0.5">{featuredAgent.name}</span>
-                      <span className="text-[9px] uppercase tracking-wider text-secondary-text font-semibold block mb-1">Advisor & Advisory Lead</span>
+                      <span className="text-[9px] uppercase tracking-wider text-secondary-text font-semibold block mb-1">Asesor Inmobiliario</span>
                       <div className="flex gap-3 text-[10px] text-black font-semibold mt-1">
                         <span className="flex items-center gap-1"><Phone size={10} className="text-secondary-text" /> {featuredAgent.phone}</span>
                       </div>
@@ -171,14 +171,14 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   <form onSubmit={handleSubmit} className="flex flex-col gap-4 text-left">
                     <div>
                       <label htmlFor="fullname" className="text-[10px] uppercase tracking-wider text-secondary-text font-bold block mb-1.5 ml-1">
-                        Full Name *
+                        Nombre Completo *
                       </label>
                       <input
                         id="fullname"
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="John Doe"
+                        placeholder="Juan Pérez"
                         className="w-full bg-white border border-border-gray rounded-xl px-4 py-3 text-xs font-medium text-black focus:outline-none focus:border-black transition-colors"
                       />
                     </div>
@@ -186,20 +186,20 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="email" className="text-[10px] uppercase tracking-wider text-secondary-text font-bold block mb-1.5 ml-1">
-                          Email Address *
+                          Correo Electrónico *
                         </label>
                         <input
                           id="email"
                           type="email"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          placeholder="johndoe@example.com"
+                          placeholder="juanperez@ejemplo.com"
                           className="w-full bg-white border border-border-gray rounded-xl px-4 py-3 text-xs font-medium text-black focus:outline-none focus:border-black transition-colors"
                         />
                       </div>
                       <div>
                         <label htmlFor="phone" className="text-[10px] uppercase tracking-wider text-secondary-text font-bold block mb-1.5 ml-1">
-                          Phone Number
+                          Número de Teléfono
                         </label>
                         <input
                           id="phone"
@@ -214,7 +214,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
 
                     <div>
                       <label htmlFor="message" className="text-[10px] uppercase tracking-wider text-secondary-text font-bold block mb-1.5 ml-1">
-                        Message *
+                        Mensaje *
                       </label>
                       <textarea
                         id="message"
@@ -239,12 +239,12 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                       {isSubmitting ? (
                         <>
                           <Loader2 size={13} className="animate-spin shrink-0" />
-                          <span>Sending...</span>
+                          <span>Enviando...</span>
                         </>
                       ) : (
                         <>
                           <MessageSquare size={13} className="shrink-0" />
-                          <span>Send enquiry</span>
+                          <span>Enviar consulta</span>
                         </>
                       )}
                     </button>

@@ -1,0 +1,95 @@
+{
+  "prop-acropolis": [
+    "/properties/acropolis/hero.png",
+    "/properties/acropolis/1.png",
+    "/properties/acropolis/2.png",
+    "/properties/acropolis/3.png",
+    "/properties/acropolis/4.png",
+    "/properties/acropolis/5.png",
+    "/properties/acropolis/6.png",
+    "/properties/acropolis/7.png"
+  ],
+  "prop-familiar": [
+    "/properties/arquitectonica-familiar/hero.png",
+    "/properties/arquitectonica-familiar/1.png",
+    "/properties/arquitectonica-familiar/2.png",
+    "/properties/arquitectonica-familiar/3.png",
+    "/properties/arquitectonica-familiar/4.png",
+    "/properties/arquitectonica-familiar/5.png",
+    "/properties/arquitectonica-familiar/6.png",
+    "/properties/arquitectonica-familiar/7.png",
+    "/properties/arquitectonica-familiar/8.png",
+    "/properties/arquitectonica-familiar/9.png",
+    "/properties/arquitectonica-familiar/10.png"
+  ],
+  "prop-carretera-sur": [
+    "/properties/carretera-sur/hero.png",
+    "/properties/carretera-sur/1.png",
+    "/properties/carretera-sur/2.png",
+    "/properties/carretera-sur/3.png",
+    "/properties/carretera-sur/4.png",
+    "/properties/carretera-sur/5.png",
+    "/properties/carretera-sur/6.png",
+    "/properties/carretera-sur/7.png"
+  ],
+  "prop-colegio-americano": [
+    "/properties/colegio-americano/hero.png",
+    "/properties/colegio-americano/1.png",
+    "/properties/colegio-americano/2.png",
+    "/properties/colegio-americano/3.png",
+    "/properties/colegio-americano/4.png",
+    "/properties/colegio-americano/5.png",
+    "/properties/colegio-americano/6.png",
+    "/properties/colegio-americano/7.png",
+    "/properties/colegio-americano/8.png"
+  ],
+  "prop-masachapa": [
+    "/properties/masachapa/hero.png",
+    "/properties/masachapa/1.png",
+    "/properties/masachapa/2.png",
+    "/properties/masachapa/3.png",
+    "/properties/masachapa/4.png",
+    "/properties/masachapa/5.png",
+    "/properties/masachapa/6.png",
+    "/properties/masachapa/7.png",
+    "/properties/masachapa/8.png",
+    "/properties/masachapa/9.png"
+  ],
+  "prop-praderas": [
+    "/properties/plaza-las-praderas/hero.png",
+    "/properties/plaza-las-praderas/1.png",
+    "/properties/plaza-las-praderas/2.png",
+    "/properties/plaza-las-praderas/3.png",
+    "/properties/plaza-las-praderas/4.png",
+    "/properties/plaza-las-praderas/5.png",
+    "/properties/plaza-las-praderas/6.png",
+    "/properties/plaza-las-praderas/7.png",
+    "/properties/plaza-las-praderas/8.png",
+    "/properties/plaza-las-praderas/9.png"
+  ],
+  "prop-san-juan": [
+    "/properties/reparto-san-juan/hero.png",
+    "/properties/reparto-san-juan/1.png",
+    "/properties/reparto-san-juan/2.png",
+    "/properties/reparto-san-juan/3.png",
+    "/properties/reparto-san-juan/4.png",
+    "/properties/reparto-san-juan/5.png",
+    "/properties/reparto-san-juan/6.png",
+    "/properties/reparto-san-juan/7.png",
+    "/properties/reparto-san-juan/8.png",
+    "/properties/reparto-san-juan/9.png",
+    "/properties/reparto-san-juan/10.png"
+  ],
+  "prop-santo-domingo": [
+    "/properties/santo-domingo/hero.png",
+    "/properties/santo-domingo/1.png",
+    "/properties/santo-domingo/2.png",
+    "/properties/santo-domingo/3.png",
+    "/properties/santo-domingo/4.png",
+    "/properties/santo-domingo/5.png",
+    "/properties/santo-domingo/6.png",
+    "/properties/santo-domingo/7.png",
+    "/properties/santo-domingo/8.png",
+    "/properties/santo-domingo/9.png"
+  ]
+}

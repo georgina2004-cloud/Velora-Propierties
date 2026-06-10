@@ -9,10 +9,17 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Velora Properties | Luxury Real Estate",
-  description: "Premium real estate platform for exclusive villas, penthouses, and properties. Discover your next home with Velora Properties.",
-  keywords: ["velora properties", "luxury real estate", "premium properties", "exclusive villas", "luxury homes"],
-  authors: [{ name: "Velora Properties" }],
+  title: "Rommel Gutiérrez | Asesor Inmobiliario Premium",
+  description: "Propiedades exclusivas seleccionadas por Rommel Gutiérrez, asesor inmobiliario. Descubre villas, casas y terrenos de primer nivel en las ubicaciones más codiciadas de Nicaragua.",
+  keywords: ["rommel gutierrez", "asesor inmobiliario", "luxury real estate nicaragua", "premium properties nicaragua", "exclusividad", "bienes raices"],
+  authors: [{ name: "Rommel Gutiérrez" }],
+  openGraph: {
+    title: "Rommel Gutiérrez | Asesor Inmobiliario Premium",
+    description: "Propiedades exclusivas seleccionadas por Rommel Gutiérrez, asesor inmobiliario. Descubre villas, casas y terrenos de primer nivel en las ubicaciones más codiciadas de Nicaragua.",
+    type: "website",
+    locale: "es_NI",
+    siteName: "Rommel Gutiérrez Real Estate",
+  }
 };
 
 export default function RootLayout({
@@ -22,7 +29,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="es"
       className={`${plusJakartaSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-black font-sans">{children}</body>

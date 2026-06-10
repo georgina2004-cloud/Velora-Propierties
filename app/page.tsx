@@ -18,7 +18,7 @@ export default function Home() {
       <Navbar />
       <main className="flex-grow">
         {/* Hero Section */}
-        <Hero />
+        <Hero onContactClick={() => setIsContactOpen(true)} />
 
         {/* Property Listings (New Properties) */}
         <PropertyListings />

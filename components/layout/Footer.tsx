@@ -5,18 +5,21 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   const navLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'Properties Catalog', href: '/properties' },
-    { name: 'Our Agents', href: '#agente' },
-    { name: 'Featured Offers', href: '#ofertas' },
+    { name: 'Inicio', href: '/' },
+    { name: 'Catálogo de Propiedades', href: '/properties' },
+    { name: 'Sobre mí', href: '#agente' },
+    { name: 'Ofertas Destacadas', href: '#ofertas' },
   ];
 
   const propertyLinks = [
-    { name: 'Luxury Villas', href: '/properties?type=Villa' },
-    { name: 'Penthouses & Apartments', href: '/properties?type=Apartment' },
-    { name: 'Designer Houses', href: '/properties?type=House' },
-    { name: 'Exclusive Lands', href: '/properties?type=Land' },
-    { name: 'Commercial Real Estate', href: '/properties?type=Commercial' },
+    { name: 'Casa en Acrópolis', href: '/properties/casa-en-acropolis-managua' },
+    { name: 'Plaza Las Praderas', href: '/properties/plaza-las-praderas' },
+    { name: 'Casa en Masachapa', href: '/properties/casa-en-masachapa' },
+    { name: 'Casa Reparto San Juan', href: '/properties/casa-reparto-san-juan' },
+    { name: 'Casa Carretera Sur', href: '/properties/casa-carretera-sur' },
+    { name: 'Casa Colegio Americano', href: '/properties/casa-colegio-americano' },
+    { name: 'Casa Arquitectónica Familiar', href: '/properties/casa-arquitectonica-familiar' },
+    { name: 'Casa en Santo Domingo', href: '/properties/casa-en-santo-domingo' },
   ];
 
   const companyLinks = [
@@ -32,15 +35,15 @@ export const Footer: React.FC = () => {
         {/* Column 1: Brand & Bio */}
         <div className="flex flex-col gap-6">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-black flex items-center justify-center text-white font-serif text-sm font-semibold">
-              V
+            <div className="w-8 h-8 rounded-full bg-black flex items-center justify-center text-white font-sans text-xs font-black tracking-tighter">
+              RG
             </div>
             <span className="font-serif text-lg font-bold tracking-wider text-black">
-              Velora Properties
+              Rommel Gutiérrez
             </span>
           </div>
-          <p className="text-secondary-text text-sm font-sans leading-relaxed max-w-sm">
-            Curators of exclusive properties and premier real estate investment advisory. Crafting exceptional living experiences in the most desired destinations.
+          <p className="text-secondary-text text-sm font-sans leading-relaxed max-w-sm font-medium">
+            Propiedades exclusivas y asesoría de inversión inmobiliaria de primer nivel en Nicaragua. Curando experiencias de vida excepcionales en los destinos más codiciados.
           </p>
           {/* Social Icons */}
           <div className="flex gap-4 items-center">
@@ -68,7 +71,7 @@ export const Footer: React.FC = () => {
         {/* Column 2: Navigation */}
         <div className="flex flex-col gap-6">
           <h4 className="font-serif text-sm font-semibold tracking-wider text-black uppercase">
-            Navigation
+            Navegación
           </h4>
           <ul className="flex flex-col gap-3">
             {navLinks.map((link) => (
@@ -84,7 +87,7 @@ export const Footer: React.FC = () => {
         {/* Column 3: Properties */}
         <div className="flex flex-col gap-6">
           <h4 className="font-serif text-sm font-semibold tracking-wider text-black uppercase">
-            Properties
+            Propiedades
           </h4>
           <ul className="flex flex-col gap-3">
             {propertyLinks.map((link) => (
@@ -100,33 +103,36 @@ export const Footer: React.FC = () => {
         {/* Column 4: Contact & Office */}
         <div className="flex flex-col gap-6">
           <h4 className="font-serif text-sm font-semibold tracking-wider text-black uppercase">
-            Contact
+            Contacto
           </h4>
-          <ul className="flex flex-col gap-3 text-secondary-text text-sm font-sans leading-relaxed">
+          <ul className="flex flex-col gap-3 text-secondary-text text-sm font-sans leading-relaxed font-medium">
             <li>
-              <span className="text-black font-semibold block mb-1">Headquarters</span>
-              Paseo de Gracia 45, Barcelona, Spain
+              <span className="text-black font-semibold block mb-1">Oficina</span>
+              Managua, Nicaragua
             </li>
             <li>
-              <span className="text-black font-semibold block mb-1">Phone</span>
-              +34 93 123 4567
+              <span className="text-black font-semibold block mb-1">Teléfono</span>
+              +505 8855 4614
             </li>
             <li>
-              <span className="text-black font-semibold block mb-1">Email</span>
-              info@veloraproperties.com
+              <span className="text-black font-semibold block mb-1">Correo</span>
+              rgutierrezvidanica@gmail.com
+            </li>
+            <li>
+              <span className="text-black font-semibold block mb-1">Licencia</span>
+              Licencia 0102-2025-A-9
             </li>
           </ul>
         </div>
       </div>
 
-      {/* Copyright Bottom */}
       <div className="border-t border-border-gray/50 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-        <span className="text-secondary-text text-xs font-sans">
-          © {currentYear} Velora Properties. All rights reserved.
+        <span className="text-secondary-text text-xs font-sans font-medium">
+          © {currentYear} Rommel Gutiérrez. Todos los derechos reservados.
         </span>
         <div className="flex gap-6 text-xs text-secondary-text font-sans">
-          <a href="#" className="hover:text-black transition-colors">Legal Notice</a>
-          <a href="#" className="hover:text-black transition-colors">Privacy Policy</a>
+          <a href="#" className="hover:text-black transition-colors">Aviso Legal</a>
+          <a href="#" className="hover:text-black transition-colors">Política de Privacidad</a>
           <a href="#" className="hover:text-black transition-colors">Cookies</a>
         </div>
       </div>

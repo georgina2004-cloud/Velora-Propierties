@@ -1,14 +1,14 @@
 import { Agent } from '@/types';
 
 export const featuredAgent: Agent = {
-  id: 'agent-1',
-  name: 'Valerie Sterling',
-  photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80',
-  bio: 'With over 12 years of experience in the high-end real estate market, Valerie Sterling specializes in the acquisition and sale of exclusive properties in San Juan del Sur, Managua, and Granada. Her meticulous approach and absolute discretion have established her reputation as one of the most trusted advisors for international investors and premium buyers.',
-  phone: '+505 8888 1234',
-  email: 'valerie@veloraproperties.com',
-  specialties: ['Villa Acquisition', 'Premium Negotiation', 'Commercial Investment', 'Real Estate Tax Advisory'],
-  yearsExperience: 12,
-  propertiesSold: 142,
+  id: 'agent-rommel',
+  name: 'Rommel Gutiérrez',
+  photo: '/rommel.png',
+  bio: 'Asesor Inmobiliario de Bienes Raíces (Licencia 0102-2025-A-9). Especialista en la asesoría, compra, venta y alquiler de propiedades exclusivas en Nicaragua. Su compromiso es brindar un servicio premium de alta confianza, transparencia y resultados sobresalientes para clientes e inversionistas locales e internacionales.',
+  phone: '+505 8855 4614',
+  email: 'rgutierrezvidanica@gmail.com',
+  specialties: ['Compra y Venta', 'Negociación Premium', 'Inversión Comercial', 'Alquiler Vacacional'],
+  yearsExperience: 10,
+  propertiesSold: 120,
   clientSatisfaction: 99
 };
